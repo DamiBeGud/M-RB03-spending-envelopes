@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ba-main-m-rb03-r2
+  namespace: deployflow-test
+  labels: &id001
+    app.kubernetes.io/name: ba-main-m-rb03-r2
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: f935bf40-7eb4-4a2f-b6b5-dbe5e1453520
+spec:
+  type: ClusterIP
+  selector: *id001
+  ports:
+  - name: http
+    port: 8403
+    targetPort: http
